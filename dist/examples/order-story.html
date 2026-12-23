@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Ví dụ mô phỏng câu chuyện nhận đơn, chuẩn bị món và phục vụ của H2T Mập. Chỉ chuyển trạng thái khi nhận sự kiện.">
+  <title>H2T Order Story · Ví dụ mô phỏng</title>
+  <style>
+    :root{color-scheme:light;--bg:#fafafa;--surface:#fff;--soft:#f4f4f5;--ink:#232327;--secondary:#616168;--line:#e1e1e5;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}button,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #73737b;outline-offset:4px}a{color:inherit;text-underline-offset:3px}main{max-width:1120px;margin:0 auto;padding:40px 32px}header{margin-bottom:28px}header small{font-size:12px;color:var(--secondary)}h1{font-size:32px;font-weight:500;letter-spacing:-.6px;line-height:1.2;margin:12px 0}header p{max-width:720px;margin:0;color:var(--secondary)}h2{font-size:18px;font-weight:600;margin:0 0 16px}p{margin:0 0 16px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:24px;align-items:start}.preview{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);font-size:14px}.preview-head span:last-child{font-size:12px;color:var(--secondary);font-variant-numeric:tabular-nums}#stage svg{display:block;width:100%;height:auto}.preview-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-top:1px solid var(--line)}#current-status{font-size:14px;font-weight:500;margin:0}.muted{font-size:13px;color:var(--secondary);margin:4px 0 0}button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px 16px;font-size:14px;font-weight:500;transition:background 160ms ease,color 160ms ease,border-color 160ms ease}button:hover:enabled{background:var(--soft);border-color:#bdbdc5}button.primary{background:var(--ink);border-color:var(--ink);color:var(--surface)}button.primary:hover:enabled{background:#414147}button.quiet{background:transparent}.panel{padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.form-field{margin-bottom:16px}label{display:block;font-size:14px;margin-bottom:8px}input[type="text"],input[type="number"]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:var(--surface);min-height:44px}input:disabled{background:var(--soft);color:var(--secondary)}.full{width:100%}.form-note{font-size:12px;color:var(--secondary);margin:12px 0 0}.events{display:grid;gap:8px;margin-top:24px}.events button{text-align:left}.divider{height:1px;background:var(--line);margin:24px 0}.motion-label{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-size:14px}.motion-label input{height:18px;width:18px;accent-color:var(--ink)}.result{min-height:28px;margin-top:16px;font-size:14px;color:var(--secondary)}.result.error{color:#9d3434}.details{margin-top:24px;border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--surface)}summary{cursor:pointer;font-size:14px;font-weight:500}.details p{color:var(--secondary);font-size:14px;margin:16px 0}.details pre{margin:16px 0 0;padding:20px;background:var(--soft);border:1px solid var(--line);border-radius:8px;overflow:auto;font-size:13px;line-height:1.65}.details table{width:100%;border-collapse:collapse;font-size:14px;margin-top:20px;text-align:left}.details th,.details td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}.details th{font-weight:500}.details td:first-child{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}footer{color:var(--secondary);font-size:12px;margin-top:24px}noscript{display:block;padding:20px}
+    @media(max-width:760px){main{padding:24px 16px}h1{font-size:28px}.layout{grid-template-columns:1fr}.panel{padding:20px}.events{grid-template-columns:1fr}.preview-head,.preview-footer{padding:16px}.preview-footer{align-items:flex-start}.details{padding:16px}.details pre{font-size:12px;padding:16px}.details th,.details td{padding:12px 4px}.details td:first-child{font-size:11px;word-break:break-word}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <small>H2T Motion Kit / Ví dụ tương tác</small>
+      <h1>Một đơn hàng qua gian bếp</h1>
+      <p>Đây là mô phỏng để thử bộ minh họa của Mập. Mỗi nút gửi một sự kiện tại trình duyệt; không tạo đơn hoặc kết nối với bếp thật.</p>
+    </header>
+    <div class="layout">
+      <section aria-label="Xem thử câu chuyện đơn hàng">
+        <div class="preview">
+          <div class="preview-head"><span>H2T Mập · Câu chuyện đơn hàng</span><span>680 × 400</span></div>
+          <div id="stage"></div>
+          <div class="preview-footer">
+            <div><p id="current-status" role="status" aria-live="polite">Chờ đơn</p><p class="muted" id="order-summary">Đơn mô phỏng H2T-001 · 12 món</p></div>
+            <button type="button" id="replay">Phát lại cảnh</button>
+          </div>
+        </div>
+        <p id="result" class="result" role="status" aria-live="polite">Chọn Nhận đơn mô phỏng để bắt đầu</p>
+        <details class="details">
+          <summary>Kết nối với sự kiện của ứng dụng</summary>
+          <p>Trong project thật, chuyển sự kiện đã xác nhận từ hệ thống đơn hàng vào <code>dispatch</code>. Phát lại hình ảnh, chỉnh màu và chờ lâu hơn đều giữ nguyên trạng thái đơn.</p>
+          <pre><code>import { mountOrderStory } from '../lib/stories.js';
+
+const scene = mountOrderStory(element, {
+  orderId: 'H2T-001',
+  dishCount: 12
+});
+
+// Kết nối hàm này với nguồn sự kiện đã xác nhận của ứng dụng.
+function onConfirmedOrderEvent(event) {
+  try {
+    scene.dispatch(event.type, event.payload);
+  } catch (error) {
+    console.error(error.code, error.message);
+  }
+}
+
+// Khi tháo component khỏi trang:
+// scene.destroy();</code></pre>
+          <table>
+            <thead><tr><th>Sự kiện</th><th>Khi nào gọi</th></tr></thead>
+            <tbody>
+              <tr><td>order.received</td><td>Ứng dụng đã xác nhận một đơn mới; cung cấp mã đơn và số món</td></tr>
+              <tr><td>kitchen.started</td><td>Bếp đã nhận chế biến đơn hiện tại</td></tr>
+              <tr><td>order.ready</td><td>Bếp đã xác nhận đủ món và sẵn sàng bàn giao</td></tr>
+              <tr><td>reset</td><td>Đặt lại minh họa về chờ đơn; không thay đổi dữ liệu trên hệ thống bán hàng</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+      <aside class="panel" aria-label="Điều khiển mô phỏng">
+        <h2>Dữ liệu mô phỏng</h2>
+        <form id="order-form">
+          <div class="form-field"><label for="order-id">Mã đơn</label><input id="order-id" type="text" maxlength="64" value="H2T-001" required autocomplete="off"></div>
+          <div class="form-field"><label for="dish-count">Số món</label><input id="dish-count" type="number" min="1" max="9999" step="1" value="12" required></div>
+          <button type="submit" class="full" id="apply-order">Áp dụng dữ liệu</button>
+          <p class="form-note">Đổi dữ liệu khi đang chờ đơn. Dùng Đặt lại để bắt đầu một lượt khác.</p>
+        </form>
+        <div class="divider"></div>
+        <h2>Gửi từng sự kiện</h2>
+        <div class="events">
+          <button type="button" data-event="order.received" class="primary">Nhận đơn mô phỏng</button>
+          <button type="button" data-event="kitchen.started" disabled>Bếp bắt đầu</button>
+          <button type="button" data-event="order.ready" disabled>Món sẵn sàng</button>
+          <button type="button" id="reset" class="quiet">Đặt lại</button>
+        </div>
+        <label class="motion-label"><input id="motion" type="checkbox" checked> Chuyển động</label>
+      </aside>
+    </div>
+    <footer>Bản SVG tự chứa · JavaScript không phụ thuộc thư viện ngoài · Tôn trọng cài đặt giảm chuyển động</footer>
+    <noscript>Bật JavaScript để thử gửi sự kiện cho bộ minh họa.</noscript>
+  </main>
+  <script type="module">
+    import { mountOrderStory, ORDER_STEPS } from '../lib/stories.js';
+    const $ = selector => document.querySelector(selector);
+    const expected = { idle: 'order.received', received: 'kitchen.started', preparing: 'order.ready', ready: null };
+    function updateControls(current) {
+      const step = ORDER_STEPS.find(item => item.id === current.status);
+      $('#current-status').textContent = step.label;
+      $('#order-summary').textContent = `Đơn mô phỏng ${current.orderId} · ${current.dishCount} món`;
+      document.querySelectorAll('[data-event]').forEach(button => {
+        button.disabled = button.dataset.event !== expected[current.status];
+        button.classList.toggle('primary', !button.disabled);
+      });
+      for (const id of ['order-id', 'dish-count', 'apply-order']) $('#' + id).disabled = current.status !== 'idle';
+    }
+    function message(value, error = false) {
+      $('#result').textContent = value;
+      $('#result').classList.toggle('error', error);
+    }
+    const scene = mountOrderStory($('#stage'), { orderId: 'H2T-001', dishCount: 12, onChange: updateControls });
+    updateControls(scene.getState());
+    $('#order-form').addEventListener('submit', event => {
+      event.preventDefault();
+      try {
+        scene.update({ orderId: $('#order-id').value.trim(), dishCount: Number($('#dish-count').value) });
+        message('Đã áp dụng dữ liệu mô phỏng; bếp vẫn đang chờ đơn');
+      } catch (error) { message(error.message, true); }
+    });
+    document.querySelectorAll('[data-event]').forEach(button => button.addEventListener('click', () => {
+      try {
+        if (scene.getState().status === 'idle') scene.update({ orderId: $('#order-id').value.trim(), dishCount: Number($('#dish-count').value) });
+        const current = scene.dispatch(button.dataset.event, { orderId: scene.getState().orderId });
+        const label = ORDER_STEPS.find(item => item.id === current.status).label;
+        message(`Mô phỏng: ${label.toLowerCase()}`);
+      } catch (error) { message(error.message, true); }
+    }));
+    $('#reset').addEventListener('click', () => {
+      scene.dispatch('reset');
+      message('Đã đặt lại mô phỏng về bước chờ đơn');
+    });
+    $('#replay').addEventListener('click', () => {
+      scene.replay();
+      message('Đã phát lại cảnh; trạng thái đơn được giữ nguyên');
+    });
+    $('#motion').addEventListener('change', event => {
+      scene.update({ animate: event.target.checked });
+      message(event.target.checked ? 'Đã bật chuyển động minh họa' : 'Đang xem hình tĩnh');
+    });
+    window.addEventListener('pagehide', event => { if (!event.persisted) scene.destroy(); });
+  </script>
+</body>
+</html>

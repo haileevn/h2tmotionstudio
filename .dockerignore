@@ -1,0 +1,15 @@
+.git
+.openai
+.codex
+.env
+.env.*
+node_modules
+screenshots
+qa
+test-results
+*.tar
+*.tar.gz
+*.zip
+**/*.zip
+**/*.zip.tmp
+**/__pycache__

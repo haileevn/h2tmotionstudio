@@ -1,0 +1,133 @@
+.nagi-page { --nagi-focus: var(--ink); }
+.nagi-page .button { min-height: 44px; font-size: 16px; }
+.nagi-page button:focus-visible, .nagi-page a:focus-visible, .nagi-page select:focus-visible, .nagi-page input:focus-visible, .nagi-page textarea:focus-visible, .nagi-page summary:focus-visible { outline-color: var(--nagi-focus); }
+.nagi-heading .heading-actions { flex-wrap: wrap; }
+.nagi-heading .nagi-eyebrow, .nagi-eyebrow { margin: 0 0 8px; color: var(--secondary); font-size: 13px; line-height: 1.5; letter-spacing: .04em; }
+.nagi-heading h1 { margin-bottom: 10px; }
+.nagi-heading > div:first-child > p:last-child { max-width: 690px; }
+.nagi-workbench { display: grid; grid-template-columns: minmax(0, 1fr) 300px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); }
+.nagi-stage { min-width: 0; background: var(--specimen); }
+.nagi-stage-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px 0; color: var(--secondary); font-size: 14px; }
+.nagi-stage-caption > span:last-child { font-family: var(--mono); font-size: 12px; }
+.nagi-art { display: grid; min-height: 392px; padding: 16px; place-items: center; }
+.nagi-art > svg { display: block; max-width: 100%; height: auto; flex: none; }
+.nagi-state-copy { padding: 0 24px 24px; }
+.nagi-state-copy > div { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.nagi-state-copy h2 { margin: 0; font-size: 22px; line-height: 1.4; font-weight: 500; }
+.nagi-state-copy code, .nagi-section-heading > code { color: var(--muted); font: 12px/1.7 var(--mono); }
+.nagi-state-copy p { min-height: 24px; margin: 8px 0 0; color: var(--secondary); font-size: 16px; line-height: 1.5; }
+.nagi-controls { display: flex; flex-direction: column; gap: 20px; padding: 24px; border-left: 1px solid var(--line); }
+.nagi-controls-heading h2 { margin: 0 0 6px; font-size: 18px; font-weight: 500; }
+.nagi-controls-heading p { margin: 0; color: var(--secondary); font-size: 14px; line-height: 1.6; }
+.nagi-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.nagi-field legend, .nagi-field label { display: block; margin: 0 0 8px; padding: 0; color: var(--ink); font-size: 16px; font-weight: 500; }
+.nagi-field label { margin-bottom: 0; }
+.nagi-size-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.nagi-size-options button, .nagi-mark-style button, .nagi-format-options button { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 10px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--secondary); font: inherit; font-size: 16px; cursor: pointer; }
+.nagi-size-options button { background: var(--surface-soft); }
+.nagi-size-options button:hover, .nagi-mark-style button:hover, .nagi-format-options button:hover { color: var(--ink); background: var(--surface-hover); }
+.nagi-size-options button.is-selected, .nagi-mark-style button.is-selected, .nagi-format-options button.is-selected { border-color: var(--ink); background: var(--surface); color: var(--ink); }
+.nagi-field select { display: block; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
+.nagi-loop-control { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; font-size: 16px; }
+.nagi-loop-control input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.nagi-loop-control small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+.nagi-replay { width: 100%; }
+.nagi-motion-note { margin: -8px 0 0; color: var(--secondary); font-size: 13px; line-height: 1.6; }
+.nagi-palette { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
+.nagi-palette > span { width: 14px; height: 14px; flex: none; border: 1px solid rgba(125, 125, 125, .3); border-radius: 50%; background: var(--nagi-swatch); }
+.nagi-palette small { margin-left: 4px; color: var(--muted); font-size: 12px; }
+.nagi-reference { margin-top: 20px; border-bottom: 1px solid var(--line); }
+.nagi-reference > summary { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 12px 0; color: var(--ink); cursor: pointer; list-style: none; font-size: 16px; }
+.nagi-reference > summary::-webkit-details-marker { display: none; }
+.nagi-reference > summary::after { content: '+'; margin-left: auto; color: var(--secondary); font-size: 22px; line-height: 1; }
+.nagi-reference[open] > summary::after { content: '−'; }
+.nagi-reference-meta { color: var(--muted); font-size: 13px; }
+.nagi-reference-body { display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; gap: 32px; padding: 12px 0 24px; }
+.nagi-reference-body > img { display: block; width: 160px; height: 160px; object-fit: contain; }
+.nagi-reference-body h2 { margin: 0 0 8px; font-size: 18px; line-height: 1.4; font-weight: 500; }
+.nagi-reference-body p { max-width: 680px; margin: 0; color: var(--secondary); font-size: 16px; line-height: 1.6; }
+.nagi-reference-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; }
+.nagi-states-section { margin-top: 32px; }
+.nagi-section-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 18px; }
+.nagi-section-heading h2, .nagi-mark-copy h2 { margin: 0 0 6px; font-size: 22px; line-height: 1.4; font-weight: 500; }
+.nagi-section-heading p, .nagi-mark-copy > p:not(.nagi-eyebrow) { margin: 0; color: var(--secondary); font-size: 16px; line-height: 1.6; }
+.nagi-section-meta { padding-top: 7px; color: var(--muted); font-size: 13px; }
+.nagi-state-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.nagi-state-option { display: flex; align-items: center; flex-direction: column; min-width: 0; min-height: 208px; padding: 16px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; font-size: 16px; line-height: 1.4; }
+.nagi-state-option:hover { background: var(--surface-soft); border-color: var(--line-strong); }
+.nagi-state-option.is-selected { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.nagi-state-art { display: grid; width: 100%; height: 136px; margin-bottom: 8px; place-items: center; }
+.nagi-state-art svg { max-width: 100%; height: auto; }
+.nagi-state-option small { display: block; margin-top: 4px; color: var(--muted); font: 12px/1.5 var(--mono); }
+.nagi-mark-section { display: grid; grid-template-columns: minmax(230px, .9fr) minmax(0, 1.1fr); gap: 48px; margin: 40px 0; padding: 32px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.nagi-mark-copy .nagi-small-copy { margin-top: 14px !important; font-size: 14px !important; }
+.nagi-mark-copy code, .nagi-integration-note code { font: 13px/1.6 var(--mono); color: var(--ink); }
+.nagi-concept-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
+.nagi-mark-workbench { min-width: 0; }
+.nagi-mark-style, .nagi-format-options { display: flex; align-items: center; gap: 6px; }
+.nagi-mark-samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
+.nagi-mark-samples > button { display: flex; align-items: center; flex-direction: column; min-width: 0; padding: 12px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--specimen); color: var(--ink); cursor: pointer; font: inherit; font-size: 16px; }
+.nagi-mark-samples > button:hover { border-color: var(--line-strong); }
+.nagi-mark-samples > button.is-selected { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.nagi-mark-art { display: grid; width: 100%; height: 80px; margin-bottom: 8px; place-items: center; }
+.nagi-mark-art svg { flex: none; }
+.nagi-mark-export { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.nagi-mark-export > span { color: var(--secondary); font-size: 13px; }
+.nagi-mark-export > div, .nagi-export-footer > div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.nagi-export-panel { border: 1px solid var(--line-strong); border-radius: 10px; padding: 20px; background: var(--surface); }
+.nagi-export-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.nagi-format-help { margin: 16px 0 12px; color: var(--secondary); font-size: 14px; line-height: 1.6; }
+.nagi-export-code { display: block; width: 100%; min-height: 180px; height: 220px; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-soft); color: var(--secondary); font: 13px/1.7 var(--mono); overflow: auto; resize: vertical; white-space: pre; }
+.nagi-export-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
+.nagi-export-footer > p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.nagi-integration-note { max-width: 850px; margin: 18px 0 0; color: var(--secondary); font-size: 14px; line-height: 1.7; }
+.nagi-integration-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1200px) {
+  .nagi-heading { flex-direction: column; gap: 16px; }
+  .nagi-workbench { grid-template-columns: minmax(0, 1fr) 280px; }
+  .nagi-controls { padding: 20px; }
+  .nagi-state-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nagi-mark-section { gap: 32px; }
+}
+
+@media (max-width: 720px) {
+  .nagi-workbench { grid-template-columns: minmax(0, 1fr); }
+  .nagi-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; border-left: 0; border-top: 1px solid var(--line); }
+  .nagi-controls-heading, .nagi-motion-note, .nagi-palette { grid-column: 1 / -1; }
+  .nagi-controls-heading p { font-size: 16px; }
+  .nagi-replay { align-self: center; }
+  .nagi-palette { padding-top: 12px; }
+  .nagi-art { min-height: 368px; padding: 8px; }
+  .nagi-stage-caption { padding: 16px 20px 0; }
+  .nagi-state-copy { padding: 0 20px 20px; }
+  .nagi-state-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nagi-reference-body { grid-template-columns: 128px minmax(0, 1fr); gap: 20px; }
+  .nagi-reference-body > img { width: 128px; height: 128px; }
+  .nagi-mark-section { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .nagi-mark-copy { max-width: 580px; }
+  .nagi-export-code { font-size: 16px; }
+}
+
+@media (max-width: 440px) {
+  .nagi-controls { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px 16px; }
+  .nagi-heading .heading-actions { width: 100%; }
+  .nagi-heading .heading-actions .button { flex-grow: 1; }
+  .nagi-stage-caption { padding-right: 16px; padding-left: 16px; }
+  .nagi-state-copy { padding-right: 16px; padding-left: 16px; }
+  .nagi-state-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .nagi-state-option { min-height: 200px; padding: 12px 8px; }
+  .nagi-stage-caption { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .nagi-reference > summary { gap: 8px; }
+  .nagi-reference-meta { font-size: 12px; }
+  .nagi-reference-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .nagi-reference-body > img { width: 160px; height: 160px; justify-self: center; }
+  .nagi-section-meta { padding-top: 0; }
+  .nagi-export-panel { padding: 16px; }
+  .nagi-format-options { width: 100%; gap: 2px; }
+  .nagi-format-options button { flex: 1; padding-right: 7px; padding-left: 7px; }
+  .nagi-export-toolbar > .button { width: 100%; }
+  .nagi-export-footer > div, .nagi-mark-export > div { width: 100%; }
+  .nagi-export-footer > div > .button, .nagi-mark-export > div > .button { flex: 1; }
+  .nagi-mark-export > div { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+}

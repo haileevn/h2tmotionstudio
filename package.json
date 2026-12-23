@@ -1,0 +1,1 @@
+{"name":"h2t-motion-studio","version":"2.3.1","private":true,"type":"module","description":"Reusable animated SVG icons, H2T Classic Signature, H2T Premium, H2T Nagi Signature B mascot and original H2T Chibi characters","scripts":{"check":"node scripts/validate.mjs"}}
